@@ -102,7 +102,7 @@ This is the default Randomizer mode. Here, the game will try to be fair (keyword
 
 > Rotfish and Eels aren't allowed to spawn outside of water surfaces because they can't move there.
 
-> Zombies can't spawn on monster spots that are tied to a trigger, to prevent softlocks in case the player lacks any direct or indirect means to gib them.
+> Zombies can't spawn on monster spots that are tied to a trigger, to prevent softlocks in case the player lacks any direct or indirect means to gib them. CONTRARY to what one would expect, Mummies can be gibbed with any weapon, so they aren't subjected to this rule.
 
 > In practice, the odds for Spike Mines to spawn are actually much lower. Since they explode on contact with anything, they are only allowed to spawn where there is enough room for them to move. Spike Mines also can't spawn less than 128 units away from the player's spawn (or current location for random spawns) to give them the chance to react.
 
@@ -141,7 +141,7 @@ This is the default Randomizer mode. Here, the game will try to be fair (keyword
 
 > Eels only spawn in plain water, not in slime or lava, because they can't survive there.
 
-> Zombies can't spawn on monster spots that are tied to a trigger, to prevent softlocks in case the player lacks any direct or indirect means to gib them.
+> Zombies can't spawn on monster spots that are tied to a trigger, to prevent softlocks in case the player lacks any direct or indirect means to gib them. CONTRARY to what one would expect, Mummies can be gibbed with any weapon, so they aren't subjected to this rule.
 
 > In practice, the odds for Spike Mines to spawn are actually much lower. Since they explode on contact with anything, they are only allowed to spawn where there is enough room for them to move. Spike Mines also can't spawn less than 128 units away from the player's spawn (or current location for random spawns) to give them the chance to react.
 
@@ -194,7 +194,7 @@ Exclusive to Endless Castle Mode, there's a chance that the Pickup will be remov
 |Small|50%|65%|70%|75%|80%|100%|
 |Big|50%|35%|30%|25%|20%|0%|
 
-- Alternate Ammo (Dissolution of Eternity) is strong ammo for the player, so it is far rarer than any standard ammo. First, the Ammo Type and Size is rolled, then a second roll is performed to determine whether Nails become Lava Nails, Rockets become Multi-Rockets and Cells become Plasma Cells:
+- Alternate Ammo (from Dissolution of Eternity) is strong ammo for the player, so it is far rarer than any standard ammo. First, the Ammo Type and Size is rolled, then a second roll is performed to determine whether Nails become Lava Nails, Rockets become Multi-Rockets and Cells become Plasma Cells:
 
 |-|Easy Odds|Normal Odds|Hard Odds|Nightmare Odds|Super Nightmare Odds|Unfair Odds|
 |----|----|----|----|----|----|----|
@@ -315,11 +315,15 @@ If you disagree with this usage, feel free to download the 1.09 version instead,
 
 Most bugs regarding entity behaviour have been kept because it's not the mod's intention to alter vanilla behaviour. The idea is for the mod to feel like someone went into a map editor and blindedly changed entities, rather than alter the code itself.
 
+For example, there's a bug in a Zombie that turns it intangible if forced to switch targets in the same frame as it's going to hit the ground and 'die'. This has NOT been fixed (and besides, it's extremely difficult to trigger).
+
 One has been fixed, however: the Spike Mine will not target you if you have the Ring of Shadows activated.
 
 ### Concessions
 
-Since Gremlins only appear in Scourge of Armagon, to preserve some "authenticity", they cannot steal alternate ammo weapons (Lava Nailgun, Super Lava Nailgun, Multi-Grenade Launcher, Multi-Rocket Launcher and Plasma Gun). Instead, they will steal the base weapon and lock you access to the alternate ammo modes (e.g. a Gremlin stealing a Nailgun will not let you use the Lava Nailgun).
+Since Gremlins only appear in Scourge of Armagon, to preserve some "authenticity", they cannot steal alternate ammo weapons (Lava Nailgun, Super Lava Nailgun, Multi-Grenade Launcher, Multi-Rocket Launcher and Plasma Gun). Instead, they will steal the base weapon and lock you access to the alternate ammo modes (e.g. a Gremlin stealing a Nailgun will not let you use the Lava Nailgun even if you have Lava Nails).
+
+Normally, Guardians only show up after emerging from the ground - for that reason, their 'alert' sound is much longer than usual, with a few seconds for the emerging sound and only then they'd yell at the player. Since randomized Guardians already show up out of the ground, this mistiming has been removed: exclusively for randomized-in Guardians, their alert sound has been greatly shortened. Non-randomized Guardians (like the ones spawned with boss Guardians) still have their original sound.
 
 ---
 
