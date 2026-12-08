@@ -342,6 +342,7 @@ void() precache_everything =
 	precache_sound2 ("guard/death.wav");
 	precache_sound2 ("guard/pain1.wav");
 	precache_sound2 ("guard/see1.wav");
+	precache_sound2 ("guard/see2.wav");
 	precache_model ("maps/b_lnail0.bsp");
 	precache_model ("maps/b_lnail1.bsp");
 	precache_model ("maps/b_mrock0.bsp");
@@ -427,6 +428,7 @@ void() ConvertToFiend =
 		self.spawnflags = self.spawnflags - (self.spawnflags & SPAWN_CRUCIFIED);
 	self.health = 300;
 	self.classname = "monster_demon1";
+	self.skin = 0;
 	
 	self.touch = SUB_Null;	
 	self.th_die = SUB_Null;
@@ -487,6 +489,7 @@ void() ConvertToDog =
 		self.spawnflags = self.spawnflags - (self.spawnflags & SPAWN_CRUCIFIED);
 	self.health = 25;
 	self.classname = "monster_dog";
+	self.skin = 0;
 	self.frame = $stand1;
 	
 	self.touch = SUB_Null;	
@@ -547,6 +550,7 @@ void() ConvertToEnforcer =
 		self.spawnflags = self.spawnflags - (self.spawnflags & SPAWN_CRUCIFIED);
 	self.health = 80;
 	self.classname = "monster_enforcer";
+	self.skin = 0;
 	self.frame = $stand1;
 	
 	self.touch = SUB_Null;	
@@ -609,6 +613,7 @@ void() ConvertToRotfish =
 		self.spawnflags = self.spawnflags - (self.spawnflags & SPAWN_CRUCIFIED);
 	self.health = 25;
 	self.classname = "monster_fish";
+	self.skin = 0;
 	self.frame = $stand1;
 	
 	self.touch = SUB_Null;	
@@ -868,6 +873,7 @@ void() ConvertToVore =
 		self.spawnflags = self.spawnflags - (self.spawnflags & SPAWN_CRUCIFIED);
 	self.health = 400;
 	self.classname = "monster_shalrath";
+	self.skin = 0;
 	self.frame = $stand1;
 	
 	self.touch = SUB_Null;	
@@ -929,6 +935,7 @@ void() ConvertToShambler =
 		self.spawnflags = self.spawnflags - (self.spawnflags & SPAWN_CRUCIFIED);
 	self.health = 600;
 	self.classname = "monster_shambler";
+	self.skin = 0;
 	self.frame = $stand1;
 	
 	self.touch = SUB_Null;	
@@ -990,6 +997,7 @@ void() ConvertToGrunt =
 		self.spawnflags = self.spawnflags - (self.spawnflags & SPAWN_CRUCIFIED);
 	self.health = 30;
 	self.classname = "monster_army";
+	self.skin = 0;
 	self.frame = $stand1;
 	
 	self.touch = SUB_Null;	
@@ -1115,6 +1123,7 @@ void() ConvertToScrag =
 
 	self.health = 80;
 	self.classname = "monster_wizard";
+	self.skin = 0;
 	self.frame = $stand1;
 	
 	self.touch = SUB_Null;	
@@ -1175,6 +1184,7 @@ void() ConvertToZombie =
 		self.flags = self.flags - (self.flags & FL_SWIM);
 	self.health = 60;
 	self.classname = "monster_zombie";
+	self.skin = 0;
 	self.frame = $stand1;
 	
 	self.touch = SUB_Null;	
@@ -1224,6 +1234,7 @@ void() ConvertToCentroid =
 	self.movetype = MOVETYPE_STEP;
 
 	self.classname = "monster_scourge";
+	self.skin = 0;
 	setmodel (self, "progs/scor.mdl");
 
 	setsize (self, VEC_HULL2_MIN, VEC_HULL2_MAX);
@@ -1288,6 +1299,7 @@ void() ConvertToGremlin =
 	self.movetype = MOVETYPE_STEP;
 
 	self.classname = "monster_gremlin";
+	self.skin = 0;
 	setmodel (self, "progs/grem.mdl");
 
 	setsize (self, VEC_HULL_MIN, VEC_HULL_MAX);
@@ -1678,6 +1690,7 @@ void() ConvertToPhantomSwordsman =
 		self.spawnflags = self.spawnflags - (self.spawnflags & SPAWN_CRUCIFIED);
 	self.health = 150;
 	self.classname = "monster_sword";
+	self.skin = 0;
 	self.frame = $stand1;
 
 	self.touch = SUB_Null;
@@ -1741,6 +1754,7 @@ void() ConvertToWrath =
 
 	self.health = 400;
 	self.classname = "monster_wrath";
+	self.skin = 0;
 	self.frame = $stand1;
 
 	self.touch = SUB_Null;
@@ -1806,6 +1820,7 @@ void() ConvertToMummy =
 
 	self.health = 500;
 	self.classname = "monster_mummy";
+	self.skin = 0;
 	self.frame = $stand1;
 	self.inpain = 0;
 
@@ -1862,18 +1877,16 @@ void() ConvertToGuardian =
 	if (look <= 10000)
 	{
 		setmodel (self, "progs/morph_az.mdl");
-		self.skin = 4;
 	}
 	else if (look <= 20000)
 	{	
 		setmodel (self, "progs/morph_eg.mdl");
-		self.skin = 1;
 	}
 	else
 	{	
 		setmodel (self, "progs/morph_gr.mdl");
-		self.skin = 0;
 	}
+	self.skin = 0;
 
 	setsize (self, VEC_HULL_MIN, VEC_HULL_MAX);
 
@@ -1963,6 +1976,7 @@ void() ConvertToEel =
 
 	self.health = 60;
 	self.classname = "monster_eel";
+	self.skin = 0;
 	self.frame = $stand1;
 
 	self.touch = SUB_Null;
@@ -2020,6 +2034,7 @@ void() ConvertToSpikeMine =
 	setsize (self, self.mins, self.maxs);
 
 	self.classname = "trap_spike_mine";
+	self.skin = 0;
 	self.solid = SOLID_BBOX;
 	self.movetype = MOVETYPE_FLYMISSILE;
 	

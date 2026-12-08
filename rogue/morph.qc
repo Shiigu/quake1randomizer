@@ -577,6 +577,7 @@ void() monster_morph =
 		precache_sound2 ("guard/death.wav");
 		precache_sound2 ("guard/pain1.wav");
 		precache_sound2 ("guard/see1.wav");
+		precache_sound2 ("guard/see2.wav");
 	}
 
 	total_monsters = total_monsters + 1;

@@ -552,8 +552,10 @@ local float	rsnd;
       sound (self, CHAN_VOICE, "eel/eelc5.wav", 1, ATTN_NORM);
    else if (self.classname == "monster_wrath")
       sound (self, CHAN_VOICE, "wrath/wsee.wav", 1, ATTN_NORM);
-   else if (self.classname == "monster_morph")
+   else if (self.classname == "monster_morph" && self.Converted == "0")
 	   sound ( self, CHAN_VOICE, "guard/see1.wav", 1, ATTN_NORM );
+   else if (self.classname == "monster_morph" && self.Converted == "1")
+	   sound ( self, CHAN_VOICE, "guard/see2.wav", 1, ATTN_NORM );
    else if (self.classname == "monster_dragon")
       sound (self, CHAN_VOICE, "dragon/see.wav", 1, ATTN_NORM);
 };
