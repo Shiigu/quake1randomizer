@@ -1614,6 +1614,10 @@ void(float dm) Gremlin_ThrowHead =
       gibname = "progs/h_scourg.mdl";
    else if (self.classname == "monster_fish")
       gibname = "progs/gib1.mdl";
+   else if (self.classname == "monster_mummy")
+      gibname = "progs/h_zombie.mdl";
+   else if (self.classname == "monster_eel")
+      gibname = "progs/eelgib.mdl";
    else
       gibname = "progs/h_player.mdl";
    ThrowHead(gibname,dm);
