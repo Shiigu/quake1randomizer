@@ -259,7 +259,8 @@ float() GremlinFindTarget =
          if ((head.health < 1) && (head.flags & (FL_MONSTER|FL_CLIENT)))
             {
             result = fabs(head.origin_z - self.origin_z);
-            if ((visible(head)) && (result<80) && (head.gorging == FALSE) && (visible_distance<dist))
+            // Ignores Phantom Swordsmen - no flesh to gorge on and can't be gibbed anyways
+            if ((visible(head)) && (result<80) && (head.gorging == FALSE) && (visible_distance<dist) && (head.classname != "monster_sword"))
                {
                dist = visible_distance;
                gorge = head;
