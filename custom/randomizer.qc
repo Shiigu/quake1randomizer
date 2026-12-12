@@ -395,7 +395,7 @@ void() ConvertEntities = {
                 dprint(". ");
                 if(RandomizeMonsters)
                 {
-                    if(temp.classname == "monster_oldone" || temp.classname == "monster_armagon" || temp.classname == "monster_boss" || temp.classname == "monster_dragon" || temp.classname == "item_time_machine" || (temp.classname == "monster_zombie" && temp.spawnflags & SPAWN_CRUCIFIED))
+                    if(temp.classname == "monster_oldone" || temp.classname == "monster_armagon" || temp.classname == "monster_boss" || temp.classname == "monster_lava_man" || temp.classname == "monster_super_wrath" || temp.classname == "monster_dragon" || temp.classname == "item_time_machine" || (temp.classname == "monster_zombie" && temp.spawnflags & SPAWN_CRUCIFIED))
                     {
                         if(temp.classname == "monster_zombie" && temp.spawnflags & SPAWN_CRUCIFIED)
                         {

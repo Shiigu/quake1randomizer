@@ -20,7 +20,7 @@ To set up the game modes, press the 'M' key, and the Randomization Menu will sho
 
 For conversion, all items are split into five categories. Save for some exceptions in Biased Mode, all convertible entities can only be replaced with one of the same type:
 
-- **Monsters**: Includes all monsters with the exception of Chthon, Shub-Niggurath, Armagon, the Dragon, Quake's Guardians (the ones with 2000 HP, specifically), the Temporal Energy Converter and cruficied Zombies.
+- **Monsters**: Includes all monsters with the exception of Chthon, Shub-Niggurath, Armagon, the Overlord, Hephaestus, Quake's Guardians (the ones with 2000 HP, specifically; its miniboss Guardians can spawn normally), the Dragon, the Temporal Energy Converter and cruficied Zombies. As a rule of thumb, if it can't be randomized to, it can't be randomized from.
 - **Pickup**: Includes Health Packs (15 and 25 Health) and Armor Suits (Green and Yellow).
 - **Ammo**: Includes all Ammo Crates.
 - **Powerup**: Includes all Powerups, as well as 100 Health Packs and Red Armor Suits.
