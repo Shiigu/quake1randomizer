@@ -299,7 +299,7 @@ Have fun!
 
 This mode is disabled by default. Here, all the weapons and ammo pickups are "disguised" as backpacks, so you can't know what you get until you actually get it!
 
-> To match the behaviour of ammo crates, Backpacks that only contain ammo can't be picked up if your respective ammo reserves are full.
+> To match the behaviour of ammo crates, Backpacks that only contain ammo can't be picked up if your respective ammo reserves are full. This only applies to randomized backpacks. Backpacks dropped by enemies will behave as usual.
 
 ---
 
@@ -322,6 +322,8 @@ One has been fixed, however: the Spike Mine will not target you if you have the 
 ### Concessions
 
 Since Gremlins only appear in Scourge of Armagon, to preserve some "authenticity", they cannot steal alternate ammo weapons (Lava Nailgun, Super Lava Nailgun, Multi-Grenade Launcher, Multi-Rocket Launcher and Plasma Gun). Instead, they will steal the base weapon and lock you access to the alternate ammo modes (e.g. a Gremlin stealing a Nailgun will not let you use the Lava Nailgun even if you have Lava Nails).
+
+Since Phantom Swordsmen can't be gibbed under any circumstance, Gremlin cannot gorge on them to produce another of their kin.
 
 Normally, Guardians only show up after emerging from the ground - for that reason, their 'alert' sound is much longer than usual, with a few seconds for the emerging sound and only then they'd yell at the player. Since randomized Guardians already show up out of the ground, this mistiming has been removed: exclusively for randomized-in Guardians, their alert sound has been greatly shortened. Non-randomized Guardians (like the ones spawned with boss Guardians) still have their original sound.
 
