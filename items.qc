@@ -1665,8 +1665,13 @@ void() BackpackTouch_Replaced =
 	new = self.items;
 	if (!new)
 		new = other.weapon;
-	old = other.items;
-	other.items = other.items | new;
+	if (!Rog_IsRogueWeapon(new))
+	{
+		// We specifically exclude Dissolution of Eternity weapons because they are alternate modes, not actual weapons.
+		// If they entered on this logic, overflow would erase the player's arsenal.
+		old = other.items;
+		other.items = other.items | new;
+	}
 	
 	bound_other_ammo ();
 
