@@ -721,13 +721,58 @@ float(entity mon) IsTiedToATrigger = {
             e.classname == "trigger_command" ||
             e.classname == "trigger_decoy_use" ||
             e.classname == "trigger_waterfall" ||
-            e.classname == "func_counter" ||
             e.classname == "counter" ||
+            e.classname == "func_counter" ||
+            e.classname == "func_earthquake" ||
             e.classname == "func_oncount" ||
             e.classname == "func_door" ||
             e.classname == "func_plat" ||
+            e.classname == "func_button" ||
+            e.classname == "func_breakawaywall" ||
+            e.classname == "func_exploder" ||
+            e.classname == "func_multi_exploder" ||
+            e.classname == "func_particlefield" ||
+            e.classname == "func_togglewall" ||
+            e.classname == "func_movewall" ||
+            e.classname == "func_rotate_entity" ||
+            e.classname == "func_rotate_train" ||
+            e.classname == "func_rotate_door" ||
             e.classname == "func_train_find" ||
-            e.classname == "func_train")
+            e.classname == "func_train" ||
+            e.classname == "func_train2" ||
+            e.classname == "func_clock" ||
+            e.classname == "func_pushable" ||
+            e.classname == "func_bobbingwater" ||
+            e.classname == "func_rubble" ||
+            e.classname == "func_rubble1" ||
+            e.classname == "func_rubble2" ||
+            e.classname == "func_rubble3" ||
+            e.classname == "func_spawn" ||
+            e.classname == "func_spawn_small" ||
+            e.classname == "func_wall" ||
+            e.classname == "func_illusionary" ||
+            e.classname == "func_episodegate" ||
+            e.classname == "func_bossgate" ||
+            e.classname == "func_elvtr_button" ||
+            e.classname == "func_new_plat" ||
+            e.classname == "func_ctf_wall" ||
+            e.classname == "trigger_monsterjump" ||
+            e.classname == "trigger_gravity_touch" ||
+            e.classname == "trigger_earthquake" ||
+            e.classname == "trigger_earthquake_kill" ||
+            e.classname == "trigger_dragon" ||
+            e.classname == "trigger_explosion" ||
+            e.classname == "play_sound" ||
+            e.classname == "play_sound_triggered" ||
+            e.classname == "info_command" ||
+            e.classname == "info_startendtext" ||
+            e.classname == "event_lightning" ||
+            e.classname == "rubble_generator" ||
+            e.classname == "trap_spikeshooter" ||
+            e.classname == "trap_shooter" ||
+            e.classname == "light" ||
+            e.classname == "light_fluoro" ||
+            e.classname == "light_fluorospark")
         {
 			dprint("Target is a trigger. Will be prevented from rolling zombies.\n");
             return TRUE;
