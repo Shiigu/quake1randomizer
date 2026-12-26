@@ -332,9 +332,15 @@ void() WrathMissileTouch =
 	}
 
 	if (other.classname == "monster_zombie")
-		T_Damage (other, self, self, 110);	
-		
+	{
+		T_Damage (other, self, self, 110);
+	}
+	else if (self.owner.Converted == "1" && (other.flags & FL_MONSTER)) // Only applies to randomized-in Wraths
+	{
+		T_Damage (other, self, self.owner, 1);			// Guaranteed minimum 1 damage to trigger infighting without changing outcomes much
+	}
 	T_RadiusDamage (self, self.owner, 20, world);
+
 	sound (self, CHAN_WEAPON, "weapons/r_exp3.wav", 1, ATTN_NORM);
 
 	WriteByte (MSG_BROADCAST, SVC_TEMPENTITY);
