@@ -327,6 +327,10 @@ Since Phantom Swordsmen can't be gibbed under any circumstance, Gremlin cannot g
 
 Normally, Guardians only show up after emerging from the ground - for that reason, their 'alert' sound is much longer than usual, with a few seconds for the emerging sound and only then they'd yell at the player. Since randomized Guardians already show up out of the ground, this mistiming has been removed: exclusively for randomized-in Guardians, their alert sound has been greatly shortened. Non-randomized Guardians (like the ones spawned with boss Guardians) still have their original sound.
 
+Normally, a Spike Mine explodes the moment it touches anything. Since the detection system isn't perfect, and to avoid causing a mass explosion the moment the map loads, randomized-in Spike Mines only explode when it touches anything AND it has been alerted of a target.
+
+The Wrath and Overlord's Missile Pods deal such a low amount of damage that they often fail to trigger monster infighting, especially against monsters with large collision boxes. Here, randomized-in Wraths always deal a minimum of 1 damage to other monsters, so that they can provoke monster infighting but also still dealing so little damage the difference compared to vanilla behaviour is virtually nonexistent. Non-randomized-in Wraths keep the original behaviour since Dissolution of Eternity was made with this in mind.
+
 ---
 
 ## Where can you help?
