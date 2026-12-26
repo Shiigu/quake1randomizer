@@ -641,11 +641,57 @@ void() ConvertToMonster = {
     self.nextthink = time;
 };
 
+// Excessively strict checks are applied to Spike Mines to ensure they don't spawn in places where they'd explode the moment they wake up
+float() SpikeMineFits =
+{
+    local vector lo, hi, corner, oldorigin, oldmins, oldmaxs;
+    local float i, oldflags, oldsolid, fits;
+
+    // Trace to all 8 corners (pulled in by 1 unit, so touching the floor doesn't count)
+    lo = self.origin + self.mins + '1 1 1';
+    hi = self.origin + self.mins + '63 63 87';
+    for(i = 0; i < 8; i++)
+    {
+        corner = lo;
+        if(i & 1)
+            corner_x = hi_x;
+        if(i & 2)
+            corner_y = hi_y;
+        if(i & 4)
+            corner_z = hi_z;
+        traceline(self.origin, corner, TRUE, self);
+        if(trace_fraction < 1 || trace_startsolid)
+            return FALSE;
+    }
+
+    // Temporarily take the size of that box and let walkmove test it
+    oldorigin = self.origin;
+    oldmins = self.mins;
+    oldmaxs = self.maxs;
+    oldflags = self.flags;
+    oldsolid = self.solid;
+
+    self.solid = SOLID_NOT; // So the test move doesn't set off any triggers
+    setsize(self, oldmins, oldmins + '64 64 88');
+    self.flags = self.flags - (self.flags & (FL_FLY | FL_SWIM));
+    self.flags = self.flags | FL_ONGROUND; // walkmove only tests the whole box for walking entities
+    fits = walkmove(0, 0);
+
+    self.flags = oldflags;
+    setsize(self, oldmins, oldmaxs);
+    setorigin(self, oldorigin);
+    self.solid = oldsolid;
+    setorigin(self, oldorigin); // Relink with the original solidity
+    return fits;
+};
+
 // To convert a monster present in ground.
 // Every monster has an equal chance to be appear.
 // Prevents spawning Zombies if they are tied to a trigger (to prevent potential soft-locks).
+// Prevents spawning Spike Mines where they don't fit.
 void() ConvertToMonsterOnGroundUnbiased = {
-    local float rng;
+    local float rng, mineFits;
+    mineFits = SpikeMineFits();
     rng = Random(1, MonsterUnbiasedClassnames.length);
     if(IsTiedToATrigger(self)) {
         rng = Random(1, MonsterUnbiasedSpawnFunctions.length - 1);
@@ -653,7 +699,8 @@ void() ConvertToMonsterOnGroundUnbiased = {
     else {        
         rng = Random(1, MonsterUnbiasedSpawnFunctions.length);
     }
-    while(MonsterUnbiasedSpawnFunctions[rng] == ConvertToRotfish || MonsterUnbiasedSpawnFunctions[rng] == ConvertToEel)
+    while(MonsterUnbiasedSpawnFunctions[rng - 1] == ConvertToRotfish || MonsterUnbiasedSpawnFunctions[rng - 1] == ConvertToEel
+        || (!mineFits && MonsterUnbiasedSpawnFunctions[rng - 1] == ConvertToSpikeMine))
     {
         if(IsTiedToATrigger(self)) {
             rng = Random(1, MonsterUnbiasedSpawnFunctions.length - 1);
@@ -679,12 +726,17 @@ void() ConvertToMonsterOnGroundUnbiased = {
 // Every monster has an equal chance to be appear.
 // Prevents spawning Zombies if they are tied to a trigger (to prevent potential soft-locks).
 void() ConvertToMonsterOnWaterUnbiased = {
-    local float rng;
+    local float rng, mineFits;
+    mineFits = SpikeMineFits();
     if(IsTiedToATrigger(self)) {
         rng = Random(1, MonsterUnbiasedSpawnFunctions.length - 1);
     }
-    else {        
+    else {
         rng = Random(1, MonsterUnbiasedSpawnFunctions.length);
+    }
+    while(!mineFits && MonsterUnbiasedSpawnFunctions[rng - 1] == ConvertToSpikeMine)
+    {
+        rng = Random(1, MonsterUnbiasedSpawnFunctions.length - 1); // Never rerolls into a Zombie
     }
     self.touch = SUB_Null;
     self.th_stand = SUB_Null;
@@ -727,6 +779,13 @@ void() ConvertToMonsterOnGroundBiased = {
         dprint(" is too close to the player at ");
         dprint(vtos(playerPosition));
         dprint(" to spawn a Spike Mine in.\n");
+    }
+    else if(!SpikeMineFits())
+    {
+        preventSpikeMines = 1;
+        dprint("Monster at ");
+        dprint(vtos(self.origin));
+        dprint(" doesn't have enough room for a Spike Mine.\n");
     }
 
     maxpossiblerng = 0;
@@ -793,6 +852,13 @@ void() ConvertToMonsterOnWaterBiased = {
         dprint(" is too close to the player at ");
         dprint(vtos(playerPosition));
         dprint(" to spawn a Spike Mine in.\n");
+    }
+    else if(!SpikeMineFits())
+    {
+        preventSpikeMines = 1;
+        dprint("Monster at ");
+        dprint(vtos(self.origin));
+        dprint(" doesn't have enough room for a Spike Mine.\n");
     }
 
     maxpossiblerng = 0;
