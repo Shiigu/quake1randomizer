@@ -1424,7 +1424,10 @@ void() ConvertToWeaponBiased = {
     {
         local float rngRemove = Random(1, 100);
         if(rngRemove <= ProbabilityToRemovePickup)
+        {    
             SUB_Remove();
+            return;
+        }
     }
     local float rng;
     if(SpawnedWeapons == FULL_WEAPON_BAG)
