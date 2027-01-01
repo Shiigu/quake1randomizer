@@ -158,6 +158,7 @@ void() SetNewParms =
     }
     else
         EncodeParms(0, 50, 0, 0, 25, 0, 0, 0, 0, 0, 0);
+	parm5 = 0; 		// SpawnedWeapons = 0
     parm9 = -1;		// Capture the Flag: reset the current team selection
 };
 
