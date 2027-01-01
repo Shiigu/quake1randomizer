@@ -543,18 +543,7 @@ float(entity head, string classname1, string classname2, string classname3) IsNe
 				dprint(classname3);
 			}
 			dprint(".\n");
-			if(classname1 == "item_health" || classname2 == "item_health" || classname3 == "item_health") // If looking for Megahealths, ignore health packs that aren't of such type.
-			{
-				if(e.nextClassname == "item_health" && e.healamount == 100)
-				{
-					return TRUE;
-				}
-			}
-			else if(e.nextClassname == "item_health" && e.healamount == 100)
-				{
-					return TRUE;
-				}
-			else
+			if(e.nextClassname != "item_health" || e.healamount == 100)
 			{
 				if(MatchesClassname(e, classname1) || MatchesClassname(e, classname2) || MatchesClassname(e, classname3))
 				{
