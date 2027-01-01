@@ -378,6 +378,7 @@ void() ConvertEntities = {
     {
         dprint("All Weapons have Spawned at some point. Resetting Weapons Bag.\n");
         SpawnedWeapons = 0;
+        CreateWeaponPermutation();
     }
 	temp = find(world, Converted, "");
     i = 0;
@@ -1349,7 +1350,7 @@ void() ConvertToWeaponUnbiased = {
     local float rng;
     local void() Converters[] = { ConvertToDoubleBarrelledShotgun, ConvertToNailgun, ConvertToSuperNailgun, ConvertToGrenadeLauncher, ConvertToRocketLauncher, ConvertToThunderbolt, ConvertToLaserCannon, ConvertToProximityGun, ConvertToMjolnir };
     local float PickupTypes[] = { IT_SUPER_SHOTGUN, IT_NAILGUN, IT_SUPER_NAILGUN, IT_GRENADE_LAUNCHER, IT_ROCKET_LAUNCHER, IT_LIGHTNING, IT_LASER_CANNON, IT_PROXIMITY_GUN, IT_MJOLNIR };
-    rng = Random(1, 6);
+    rng = Random(1, 9);
     if(!HideInBackpacks)
         self.think = Converters[rng - 1];
     else
@@ -1362,39 +1363,16 @@ void() ConvertToWeaponUnbiased = {
 
 // Creates a "bag" of nine randomly permutated weapons
 void() CreateWeaponPermutation = {
-    local float PickupTypes[] = { IT_SUPER_SHOTGUN, IT_NAILGUN, IT_SUPER_NAILGUN, IT_GRENADE_LAUNCHER, IT_ROCKET_LAUNCHER, IT_LIGHTNING, IT_LASER_CANNON, IT_PROXIMITY_GUN, IT_MJOLNIR };
     local string Classnames[] = { "weapon_supershotgun", "weapon_nailgun", "weapon_supernailgun", "weapon_grenadelauncher", "weapon_rocketlauncher", "weapon_lightning", "weapon_laser_gun", "weapon_proximity_gun", "weapon_mjolnir" };
     local float numbers[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
     local float shuffledNumbers[numbers.length];
-    local float rng, count, i, j, n, shuffled, atLeastOnePrint;
+    local float rng, count, i, atLeastOnePrint;
     count = numbers.length;
-    if(SpawnedWeapons == 0)
+    for(i = 0; i < numbers.length - 1; i++)
     {
-        rng = 0;
-        shuffled = 1;
-        for(j = 0; j < numbers.length && shuffled; j++)
-        {
-            shuffled = 0;
-            for(i = 0; i < count; i++)
-            {
-                if(rng < numbers.length)
-                {
-                    shuffled = 1;
-                    shuffledNumbers[rng] = numbers[i];
-                    numbers[i] = numbers[count - 1];
-                    PickupTypes[i] = PickupTypes[count - 1];
-                    count = count - 1;
-                    rng = rng + 1;
-                }
-            }
-        }
-    }
-    for(i = (numbers.length - count); i < 8; i++)
-    {
-        rng = Random(0, (count - 1));
+        rng = Random(0, count - 1);
         shuffledNumbers[i] = numbers[rng];
         numbers[rng] = numbers[count - 1];
-        PickupTypes[rng] = PickupTypes[count - 1];
         count = count - 1;
     }
     shuffledNumbers[i] = numbers[count - 1];
@@ -1424,14 +1402,18 @@ void() ConvertToWeaponBiased = {
     {
         local float rngRemove = Random(1, 100);
         if(rngRemove <= ProbabilityToRemovePickup)
+        {    
             SUB_Remove();
+            return;
+        }
     }
     local float rng;
     if(SpawnedWeapons == FULL_WEAPON_BAG)
     {
-        dprint("All Weapons have Spawned at some point. Trying to roll something different.\n");
+        dprint("All Weapons have Spawned at some point. Restarting bag and trying to roll something different.\n");
         rng = Random(1, 100);
         SpawnedWeapons = 0;
+        CreateWeaponPermutation();
         if(RandomizePowerups && rng <= 50)
             self.think = ConvertToPowerupBiased;
         else
@@ -1546,6 +1528,7 @@ void() ConvertToWeaponBiased = {
     }
     dprint("All Weapon rolls failed. Restarting bag.\n");
     SpawnedWeapons = 0;
+    CreateWeaponPermutation();
     LastOriginThatRestartedWeaponBag = self.origin;
     self.nextthink = time;
     return;
