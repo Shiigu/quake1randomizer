@@ -158,7 +158,6 @@ void() SetNewParms =
     }
     else
         EncodeParms(0, 50, 0, 0, 25, 0, 0, 0, 0, 0, 0);
-	parm5 = 0; 		// SpawnedWeapons = 0
     parm9 = -1;		// Capture the Flag: reset the current team selection
 };
 
@@ -168,12 +167,18 @@ void() DecodeLevelParms =
     if (serverflags)
     {
         if (world.model == "maps/start.bsp")
-            SetNewParms ();     // take away all stuff on starting new episode
+        {
+			SetNewParms ();     // take away all stuff on starting new episode
+			parm5 = 0; 			// SpawnedWeapons = 0
+		}
     }
 
 	// Dissolution of Eternity: the second half starts from scratch
 	if (world.model == "maps/r2m1.bsp" && !deathmatch && parm6 == 0)	// not in the Endless Castle, parm6 is its level count
-		SetNewParms ();
+	{
+		SetNewParms ();     // take away all stuff on starting new episode
+		parm5 = 0; 			// SpawnedWeapons = 0
+	}
  
     bits = parm1 & 255;
     self.armorvalue = bits;
