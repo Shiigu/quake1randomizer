@@ -1302,7 +1302,7 @@ void() ConvertToPowerupBiased = {
                     else if(i == 4)                             // ConvertToArmor
                     {
                         if(!IsNearOneOf(self, "item_armor1", "item_armor2", "item_armorInv"))
-                        {                    
+                        {
                             DONE = 1;
                             self.QualityType = 3;
                             self.nextClassname = PowerupsNotNearWaterClassnames[i];
@@ -1311,6 +1311,7 @@ void() ConvertToPowerupBiased = {
                     }
                     else if(i == 5)
                     {
+                        DONE = 1;
                         if(RandomizeWeaponsAndAmmo)
                         {
                             self.nextClassname = PowerupsNotNearWaterClassnames[i];
